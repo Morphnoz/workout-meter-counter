@@ -1,0 +1,151 @@
+:root {
+  --bg: #111318;
+  --card: #1b1e26;
+  --text: #f3f4f6;
+  --muted: #9aa1ad;
+  --accent: #ff4f8b;
+  --accent-2: #ffb347;
+  --ok: #4ade80;
+  --err: #f87171;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% -20%, #2a1830, var(--bg) 60%);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+  display: grid;
+  gap: 24px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+.main-col { display: grid; gap: 24px; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.top { position: sticky; top: 24px; }
+.top-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.top-list li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #0f1116;
+}
+.top-list .medal { grid-row: span 2; font-size: 1.8rem; text-align: center; }
+.top-list .who { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-list .m { color: var(--muted); font-variant-numeric: tabular-nums; }
+.top-list li:first-child:not(.empty) { outline: 1px solid var(--accent-2); }
+.top-list li.empty { display: block; color: var(--muted); background: none; padding: 0; }
+
+footer { text-align: center; }
+button.reset {
+  width: auto;
+  padding: 8px 16px;
+  font-size: .9rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #333846;
+}
+button.reset:hover { color: var(--err); border-color: var(--err); }
+
+header { text-align: center; }
+.eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; margin: 0 0 8px; }
+h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+h2 { margin: 0 0 16px; font-size: 1.1rem; }
+
+.counter { text-align: center; padding: 16px 0; }
+.total {
+  font-size: clamp(3.5rem, 16vw, 8rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.total.bump { animation: bump .5s ease; }
+@keyframes bump { 50% { transform: scale(1.06); } }
+.unit { font-size: 1.4rem; color: var(--muted); margin-top: 4px; }
+.sub { margin-top: 12px; color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-weight: 600; }
+.muted { color: var(--muted); font-weight: 400; }
+
+input {
+  font: inherit;
+  font-size: 1.2rem;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #333846;
+  background: #0f1116;
+  color: var(--text);
+}
+input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+button {
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #111;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: default; }
+
+.message { margin: 0; min-height: 1.4em; }
+.message.ok { color: var(--ok); }
+.message.err { color: var(--err); }
+
+.recent { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.recent li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #0f1116;
+}
+.recent .who { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent .m { font-weight: 700; font-variant-numeric: tabular-nums; }
+.recent .time { color: var(--muted); font-size: .85rem; }
+.recent .del {
+  padding: 4px 8px;
+  font-size: .9rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #333846;
+}
+.recent .del:hover { color: var(--err); border-color: var(--err); }
+.recent .empty { color: var(--muted); background: none; }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bike Meter Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Musikhjälpen · Exercise bike challenge</p>
+      <h1>Meters cycled together</h1>
+    </header>
+
+    <div class="layout">
+      <div class="main-col">
+        <section class="counter" aria-live="polite">
+          <div id="total" class="total">0</div>
+          <div class="unit">meters</div>
+          <div class="sub"><span id="km">0.00</span> km · <span id="count">0</span> rides</div>
+        </section>
+
+        <form id="form" class="card" autocomplete="off">
+          <label>
+            Name
+            <input id="name" type="text" maxlength="40" placeholder="Anonymous">
+          </label>
+          <label>
+            Meters cycled
+            <input id="meters" type="number" inputmode="numeric" min="1" max="100000" step="1" required placeholder="e.g. 1500">
+          </label>
+          <button type="submit">Add meters</button>
+          <p id="message" class="message" role="status"></p>
+        </form>
+
+        <section class="card">
+          <h2>Latest rides</h2>
+          <ul id="recent" class="recent"></ul>
+        </section>
+      </div>
+
+      <aside class="card top">
+        <h2>Top 3</h2>
+        <ol id="top" class="top-list"></ol>
+      </aside>
+    </div>
+
+    <footer>
+      <button id="reset" type="button" class="reset">Reset counter</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
